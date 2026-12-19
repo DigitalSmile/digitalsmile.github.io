@@ -1,0 +1,41 @@
+- id: infra-conf-2025
+  event: infra.conf 2025
+  date: 2025-06-05
+  image: /assets/img/infra-conf-2025.jpg
+  video: https://www.youtube.com/watch?v=PDDUxU4SO3o&list=PL6SDgjk_qgRTrrFTw2mrGbYovEKstLutx&index=3
+  url: https://infra.yandex.ru/event/infraconf2025
+  slides: https://disk.yandex.ru/i/xJvpHACtKPQ8Rg
+  en:
+    title: All Roads Lead to the Platform
+    summary: When a service fails, which applications are affected and who’s on call?
+    description: Alexander Nikolaichev and I show how Yandex’s internal developer platform connects existing infrastructure tools. We map the last hour of network traffic to applications so engineers can trace a spike to its source and reach the right team. We also explain why teams needed several ways to adopt the platform.
+  ru:
+    title: Все дороги ведут в платформу
+    summary: Как понять, какие приложения затронул сбой и кому звонить?
+    description: Вместе с Александром Николаичевым показываем, как внутренняя платформа Яндекса объединяет инструменты инфраструктуры. По сетевому трафику за последний час строим граф связей между приложениями, находим источник всплеска запросов и дежурную команду. Объясняем, почему для перехода на платформу понадобилось несколько сценариев.
+
+- id: java-ffm
+  event: Yandex Java Subbotnik
+  date: 2024-06-29
+  image: /assets/img/ya-subbotnik-java-29-06-2024.png
+  video: https://youtu.be/RSAUMvkug4A?t=17543
+  url: https://events.yandex.ru/events/java-subbotnik-novosibirsk/
+  en:
+    title: Calling native libraries from Java on Raspberry Pi
+    description: I use my home cluster to show how Java’s Foreign Function & Memory API lets me call native libraries and control a Raspberry Pi.
+  ru:
+    title: Java FFM API — работаем с нативными библиотеками на Raspberry Pi
+    description: На примере своей домашней фермы показываю, как вызывать нативные функции из Java и управлять Raspberry Pi через Foreign Function & Memory API.
+
+- id: iac
+  event: Yandex Infrastructure Subbotnik
+  date: 2024-02-17
+  image: /assets/img/ya-subbotnik-infra-17-02-2024.png
+  video: https://www.youtube.com/watch?v=_KWxziTx4cE&t=13025s
+  url: https://infra.yandex.ru/event/itsubotnik-yandex-infrastructure-moscow-17-02-2024
+  en:
+    title: Making sense of infrastructure as code
+    description: How should we store infrastructure configuration in code? I compare popular approaches and walk through the differences between Terraform and Yandex’s own tools.
+  ru:
+    title: Инфраструктура как код — разбираемся в терминах
+    description: Как хранить конфигурацию инфраструктуры в коде? Разбираю популярные подходы и сравниваю инструменты Яндекса с Terraform.

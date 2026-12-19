@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% include locale.html %}
+<article class="prose">
+  <a class="eyebrow" href="{{ prefix }}/projects/">← {{ ui.nav.projects }}</a>
+  <h1>{{ page.title }}</h1>
+  <img src="{{ page.image }}" alt="{{ ui.caption }}" width="703" height="637">
+  {{ content }}
+  <a href="{{ prefix }}/posts/farm-intro/">{{ ui.read }} →</a>
+</article>

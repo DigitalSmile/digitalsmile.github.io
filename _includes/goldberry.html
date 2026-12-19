@@ -1,0 +1,19 @@
+{% assign lead = site.data.projects | where: 'id', 'goldberry' | first %}
+<section id="goldberry" class="hero">
+  <div>
+    <div class="eyebrow">{{ ui.featured }}</div>
+    {% if page.layout == 'home' %}<h2>{{ lead.title }}</h2>{% else %}<h1>{{ lead.title }}</h1>{% endif %}
+    <p class="subtitle">{{ lead[lang].subtitle }}</p>
+    <p>{{ lead[lang].description }}</p>
+    {% if page.layout == 'projects' %}<p class="detail">{{ lead[lang].detail }} <a href="{{ lead.docs }}">{{ ui.docs }} ↗</a></p>{% endif %}
+    <div class="actions">
+      <a href="{{ lead.url }}" class="primary">{{ ui.explore }} <span aria-hidden="true">↗</span></a>
+      <a href="{{ lead.github }}">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  {% if page.layout == 'projects' %}
+    {% include project-image.html project=lead %}
+  {% else %}
+    <div class="art"><img src="{{ lead.artwork }}" alt="" fetchpriority="high" width="1600" height="500"></div>
+  {% endif %}
+</section>

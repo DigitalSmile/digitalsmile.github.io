@@ -1,0 +1,25 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+{% include locale.html %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
+  <id>{{ prefix | append: '/' | absolute_url }}</id>
+  <title>{{ site.title }}</title>
+  <subtitle>{{ ui.description | xml_escape }}</subtitle>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.title }}</name></author>
+  <link href="{{ page.url | absolute_url }}" rel="self"/>
+  <link href="{{ prefix | append: '/' | absolute_url }}"/>
+  <icon>{{ '/assets/img/favicons/favicon.ico' | absolute_url }}</icon>
+  {% for post in posts limit:20 %}
+  <entry>
+    <id>{{ post.url | absolute_url }}</id>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url }}"/>
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <summary>{{ post.description | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

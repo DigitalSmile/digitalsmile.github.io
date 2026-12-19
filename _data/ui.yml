@@ -1,0 +1,60 @@
+en:
+  nav:
+    blog: Blog
+    projects: Projects
+    speaking: Talks
+    about: Résumé
+  description: Nick Gritsenko’s projects, talks and writing about Java, desktop interfaces and infrastructure.
+  skip: Skip to content
+  theme: Toggle light and dark theme
+  featured: Featured project
+  explore: Visit Goldberry
+  docs: Documentation
+  full_size: Open full-size image
+  article: Latest article
+  talk: Latest talk
+  watch: Watch recording
+  event: Event
+  slides: Slides
+  recording: In Russian
+  farm: About the cluster
+  interview: Interview
+  read: Read the article
+  back: All articles
+  archives: Archive
+  categories: Topics
+  search: Search articles
+  no_results: No matching articles
+  caption: Four Raspberry Pi boards in an acrylic rack
+  feed: Subscribe
+  menu: Main menu
+ru:
+  nav:
+    blog: Блог
+    projects: Проекты
+    speaking: Доклады
+    about: Резюме
+  description: Проекты, доклады и статьи Николая Гриценко о Java, настольных приложениях и инфраструктуре.
+  skip: К содержанию
+  theme: Переключить светлую и тёмную тему
+  featured: Главный проект
+  explore: Сайт Goldberry
+  docs: Документация
+  full_size: Открыть изображение в полном размере
+  article: Последняя статья
+  talk: Последний доклад
+  watch: Смотреть запись
+  event: Мероприятие
+  slides: Слайды
+  recording: На русском
+  farm: О ферме
+  interview: Интервью
+  read: Читать статью
+  back: Все статьи
+  archives: Архив
+  categories: Темы
+  search: Поиск по статьям
+  no_results: Ничего не найдено
+  caption: Четыре платы Raspberry Pi в акриловой стойке
+  feed: Подписаться
+  menu: Главное меню

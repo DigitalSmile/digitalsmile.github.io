@@ -1,0 +1,5 @@
+{% assign lang = page.lang | default: 'ru' %}
+{% assign ui = site.data.ui[lang] %}
+{% assign prefix = '' %}
+{% if lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
+{% assign posts = site.posts | where: 'lang', lang %}

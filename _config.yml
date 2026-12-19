@@ -1,229 +1,44 @@
-# The Site Configuration
-
-# Import the theme
-theme: jekyll-theme-chirpy
-
-# The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
-# If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
-# otherwise, the layout language will use the default value of 'en'.
+title: Nick Gritsenko
+url: https://digitalsmile.github.io
 lang: ru
-
-# Change to your timezone › https://kevinnovak.github.io/Time-Zone-Picker
 timezone: Europe/Moscow
+permalink: pretty
+github: https://github.com/DigitalSmile
+linkedin: https://www.linkedin.com/in/nick-gritsenko/
+google_verification: dVNC96xzNv0mXuYGiX6LKRXl_X01KE6GFEb_5LEyx_E
+yandex_verification: 627ac81c8f74ec3a
+goatcounter: digitalsmile-gh
+giscus:
+  repo: digitalsmile/digitalsmile.github.io
+  repo_id: R_kgDOMT4avg
+  category: General
+  category_id: DIC_kwDOMT4avs4CgtxL
 
-# jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
-# ↓ --------------------------
-
-title: Nick Gritsenko # the main title
-
-tagline: Персональный блог # it will display as the sub-title
-
-description: >- # used by seo meta and the atom feed
-  Non-stop programming adventure and life experience
-
-# Fill in the protocol & hostname for your site.
-# e.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://digitalsmile.github.io"
-
-github:
-  username: digitalsmile # change to your github username
-
-#twitter:
-#  username: twitter_username # change to your twitter username
-
-social:
-  # Change to your full name.
-  # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: Nick Gritsenko
-  email: #digitalsmile.dig@gmail.com # change to your email address
-  links:
-    # The first element serves as the copyright owner's link
-    - https://github.com/digitalsmile
-    - https://github.com/digitalsmile
-    - https://github.com/digitalsmile # change to your github homepage
-    # Uncomment below to add more social links
-    # - https://www.facebook.com/username
-    - https://www.linkedin.com/in/nick-gritsenko
-
-# Site Verification Settings
-webmaster_verifications:
-  google: "dVNC96xzNv0mXuYGiX6LKRXl_X01KE6GFEb_5LEyx_E" # fill in your Google verification code
-  bing: # fill in your Bing verification code
-  alexa: # fill in your Alexa verification code
-  yandex: "627ac81c8f74ec3a" # fill in your Yandex verification code
-  baidu: # fill in your Baidu verification code
-  facebook: # fill in your Facebook verification code
-
-# ↑ --------------------------
-# The end of `jekyll-seo-tag` settings
-
-# Web Analytics Settings
-analytics:
-  google:
-    id: # fill in your Google Analytics ID
-  goatcounter:
-    id: digitalsmile-gh # fill in your GoatCounter ID
-  umami:
-    id: # fill in your Umami ID
-    domain: # fill in your Umami domain
-  matomo:
-    id: # fill in your Matomo ID
-    domain: # fill in your Matomo domain
-  cloudflare:
-    id: # fill in your Cloudflare Web Analytics token
-
-# Pageviews settings
-pageviews:
-  provider: # now only supports 'goatcounter'
-
-# Prefer color scheme setting.
-#
-# Note: Keep empty will follow the system prefer color by default,
-# and there will be a toggle to switch the theme between dark and light
-# on the bottom left of the sidebar.
-#
-# Available options:
-#
-#     light  - Use the light color scheme
-#     dark   - Use the dark color scheme
-#
-theme_mode: # [light | dark]
-
-# The CDN endpoint for media resources.
-# Notice that once it is assigned, the CDN url
-# will be added to all media resources (site avatar, posts' images, audio and video files) paths starting with '/'
-#
-# e.g. 'https://cdn.com'
-cdn:
-
-# the avatar on sidebar, support local or CORS resources
-avatar: assets/avatar.jpeg
-
-# The URL of the site-wide social preview image used in SEO `og:image` meta tag.
-# It can be overridden by a customized `page.image` in front matter.
-social_preview_image: # string, local or CORS resources
-
-# boolean type, the global switch for TOC in posts.
-toc: true
-
-comments:
-  # Global switch for the post comment system. Keeping it empty means disabled.
-  provider: giscus # [disqus | utterances | giscus]
-  # The provider options are as follows:
-  disqus:
-    shortname: # fill with the Disqus shortname. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname
-  # utterances settings › https://utteranc.es/
-  utterances:
-    repo: # <gh-username>/<repo>
-    issue_term: # < url | pathname | title | ...>
-  # Giscus options › https://giscus.app
-  giscus:
-    repo: "digitalsmile/digitalsmile.github.io" #<gh-username>/<repo>
-    repo_id: "R_kgDOMT4avg"
-    category: "General"
-    category_id: "DIC_kwDOMT4avs4CgtxL"
-    mapping: "title" # optional, default to 'pathname'
-    strict: # optional, default to '0'
-    input_position: # optional, default to 'bottom'
-    lang: # optional, default to the value of `site.lang`
-    reactions_enabled: # optional, default to the value of `1`
-
-# Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
-assets:
-  self_host:
-    enabled: # boolean, keep empty means false
-    # specify the Jekyll environment, empty means both
-    # only works if `assets.self_host.enabled` is 'true'
-    env: # [development | production]
-
-pwa:
-  enabled: true # the option for PWA feature (installable)
-  cache:
-    enabled: true # the option for PWA offline cache
-    # Paths defined here will be excluded from the PWA cache.
-    # Usually its value is the `baseurl` of another website that
-    # shares the same domain name as the current website.
-    deny_paths:
-      # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
-
-paginate: 10
-paginate_path: "/blog/:num/"
-
-# The base URL of your site
-baseurl: ""
-
-# ------------ The following options are not recommended to be modified ------------------
-
-kramdown:
-  footnote_backlink: "&#8617;&#xfe0e;"
-  syntax_highlighter: rouge
-  syntax_highlighter_opts: # Rouge Options › https://github.com/jneen/rouge#full-options
-    css_class: highlight
-    # default_lang: console
-    span:
-      line_numbers: false
-    block:
-      line_numbers: true
-      start_line: 1
+plugins:
+  - jekyll-sitemap
 
 collections:
   tabs:
     output: true
-    sort_by: order
+    permalink: /:name/
 
 defaults:
-  - scope:
-      path: "" # An empty string here means all files in the project
-      type: posts
+  - scope: { path: "" }
+    values: { lang: ru }
+  - scope: { path: "en" }
+    values: { lang: en }
+  - scope: { path: "", type: posts }
     values:
       layout: post
-      comments: true # Enable comments in posts.
-      toc: true # Display TOC column in posts.
-      # DO NOT modify the following parameter unless you are confident enough
-      # to update the code of all other post links in this project.
+      comments: true
       permalink: /posts/:title/
-  - scope:
-      path: _drafts
+  - scope: { path: "en", type: posts }
     values:
-      comments: false
-  - scope:
-      path: ""
-      type: tabs # see `site.collections`
-    values:
-      layout: page
-      permalink: /:title/
-  - scope:
-      path: assets/js/dist
-    values:
-      swcache: true
+      lang: en
+      layout: post
+      comments: true
+      permalink: /en/posts/:title/
+  - scope: { path: "_drafts" }
+    values: { comments: false }
 
-sass:
-  style: compressed
-
-compress_html:
-  clippings: all
-  comments: all
-  endings: all
-  profile: false
-  blanklines: false
-  ignore:
-    envs: [development]
-
-exclude:
-  - "*.gem"
-  - "*.gemspec"
-  - docs
-  - tools
-  - README.md
-  - LICENSE
-  - "*.config.js"
-  - package*.json
-
-jekyll-archives:
-  enabled: [categories, tags]
-  layouts:
-    category: category
-    tag: tag
-  permalinks:
-    tag: /tags/:name/
-    category: /categories/:name/
+exclude: [docs, tools, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, node_modules]

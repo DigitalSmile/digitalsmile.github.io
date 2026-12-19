@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% include locale.html %}
+<article class="prose">
+  <a class="eyebrow" href="{{ prefix }}/blog/">← {{ ui.back }}</a>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta">{{ site.data.authors[page.author].name | default: site.title }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></p>
+  {{ content }}
+  <div class="topic-list">
+    {% for category in page.categories %}<a href="{{ prefix }}/categories/{{ category | slugify }}/">{{ category }}</a>{% endfor %}
+    {% for tag in page.tags %}<a href="{{ prefix }}/tags/{{ tag | slugify }}/">#{{ tag }}</a>{% endfor %}
+  </div>
+  <p class="meta">© {{ site.title }} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  {% if page.comments %}
+    <script src="https://giscus.app/client.js" data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}"
+      data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}"
+      data-mapping="specific" data-term="{{ page.discussion | default: path | escape }}"
+      data-lang="{{ lang }}" data-theme="preferred_color_scheme" data-loading="lazy" data-reactions-enabled="1"
+      crossorigin="anonymous" async></script>
+  {% endif %}
+</article>

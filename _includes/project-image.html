@@ -1,0 +1,4 @@
+<a class="project-image" href="{{ include.project.image }}" title="{{ ui.full_size }}">
+  <img src="{{ include.project.image }}" width="{{ include.project.width }}" height="{{ include.project.height }}"
+    alt="{{ include.project[lang].alt | escape }}"{% unless include.project.id == 'goldberry' %} loading="lazy"{% endunless %}>
+</a>

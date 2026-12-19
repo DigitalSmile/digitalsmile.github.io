@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% include locale.html %}
+{% include goldberry.html %}
+<h2 class="section-title">{{ page.title }}</h2>
+{% for project in site.data.projects %}
+  {% if project.id == 'goldberry' %}{% continue %}{% endif %}
+  {% assign copy = project[lang] %}
+  <article class="project" id="{{ project.id }}">
+    <header>
+      <div class="eyebrow">{{ copy.subtitle }}</div>
+      <h3>{{ copy.title | default: project.title }}</h3>
+    </header>
+    <div>
+      <p>{{ copy.description }}</p>
+      {% if copy.note %}<small>{{ copy.note }}</small>{% endif %}
+      <div class="actions">
+        {% if project.id == 'farm' %}<a href="{{ prefix }}/farm/">{{ ui.farm }} →</a>{% endif %}
+        {% if project.url %}<a href="{{ project.url }}">{{ ui.interview }} ↗</a>{% endif %}
+        {% if project.github %}<a href="{{ project.github }}">GitHub ↗</a>{% endif %}
+      </div>
+    </div>
+    {% if project.image %}{% include project-image.html project=project %}{% endif %}
+  </article>
+{% endfor %}

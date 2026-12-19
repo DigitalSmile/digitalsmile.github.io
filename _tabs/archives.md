@@ -1,6 +1,5 @@
 ---
-layout: archives
-icon: fas fa-archive
-order: 6
+layout: blog
 title: Архив
+archive: true
 ---

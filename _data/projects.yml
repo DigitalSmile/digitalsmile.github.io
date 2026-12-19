@@ -1,0 +1,106 @@
+- id: goldberry
+  title: Goldberry
+  url: https://goldberry.dev/
+  github: https://github.com/DigitalSmile/goldberry
+  docs: https://goldberry.dev/docs/
+  artwork: /assets/img/goldberry.webp
+  image: /assets/img/goldberry-charts.webp
+  width: 1200
+  height: 900
+  en:
+    subtitle: A desktop UI toolkit for Java
+    description: I’m building an open-source toolkit for Java 25+. Write interfaces in Java or KDL, style them with CSS and run the same app on Linux, macOS and Windows.
+    detail: Goldberry draws its own widgets and calls native code through Java’s Foreign Function & Memory API. In the showcase, moving the pointer over a day highlights it on two charts at once. You can test interactions like this in JUnit without opening a window.
+    alt: Goldberry’s dark-themed showcase with a line chart and a bar chart sharing a daily timeline
+  ru:
+    subtitle: Интерфейсы настольных приложений на Java
+    description: Я разрабатываю библиотеку с открытым кодом для Java 25+. Интерфейс можно описать на Java или KDL, оформить с помощью CSS и запустить на Linux, macOS и Windows.
+    detail: Goldberry сама рисует виджеты и вызывает нативный код через Java Foreign Function & Memory API. В демоприложении можно навести курсор на день недели, и он подсветится сразу на двух графиках. Такие сценарии можно проверять в JUnit, не открывая окно.
+    alt: Демоприложение Goldberry в тёмной теме с линейным графиком и столбчатой диаграммой по дням недели
+
+- id: tavern
+  title: Tavern Card Game
+  en:
+    subtitle: Desktop game · In development
+    description: Tavern is a desktop card game I’m building in Java 25. You assemble a deck and enter a Classic or Modern tournament. Each computer opponent has a distinct playing style, so a deck that wins one match may need a rethink for the next. I use Goldberry for the interface and media playback.
+    note: This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.
+  ru:
+    subtitle: Игра для ПК · В разработке
+    description: Tavern — карточная игра для ПК, которую я пишу на Java 25. Вы собираете колоду и участвуете в турнире в формате Classic или Modern. У каждого компьютерного соперника своя манера игры, поэтому от матча к матчу приходится менять тактику. За интерфейс и воспроизведение мультимедиа отвечает Goldberry.
+    note: Это неофициальный фанатский проект. CD PROJEKT RED его не одобряла и не поддерживает.
+
+- id: farm
+  image: /assets/img/farm.png
+  width: 703
+  height: 637
+  en:
+    title: Raspberry Pi cluster
+    subtitle: Home lab
+    description: I built a miniature server rack on my desk to experiment with storage, networking and containers. Each node has a Raspberry Pi Compute Module 4 Lite, 8 GB of RAM and an NVMe drive. My first surprise was that all six drives I tested worked over USB, but only two booted over PCIe.
+    alt: Four Raspberry Pi boards stacked in an acrylic rack with Ethernet cables and copper heat sinks
+  ru:
+    title: Ферма на Raspberry Pi
+    subtitle: Домашняя лаборатория
+    description: Я собрал на столе миниатюрную серверную стойку, чтобы экспериментировать с хранилищами, сетями и контейнерами. В каждом узле установлен Raspberry Pi Compute Module 4 Lite с 8 ГБ памяти и NVMe-накопителем. Первый сюрприз ждал меня при загрузке. Через USB работали все шесть дисков, а через PCIe система загрузилась только с двух.
+    alt: Четыре платы Raspberry Pi с медными радиаторами и сетевыми кабелями в акриловой стойке
+
+- id: pi4j
+  title: Pi4J
+  url: https://www.pi4j.com/blog/2026/20260220-interview-nick-ffm/
+  github: https://github.com/Pi4J/pi4j/tree/4.0.0/plugins/pi4j-plugin-ffm
+  image: /assets/img/pi4j.png
+  width: 994
+  height: 616
+  en:
+    subtitle: Java 25+ · Hardware
+    description: I rewrote my GPIO library as a plugin for Pi4J 4. It uses Java’s Foreign Function & Memory API to access hardware on Linux. A Java application can read a button press, talk to a sensor over I²C or SPI, or vary a fan’s speed with hardware PWM.
+    alt: The Pi4J FFM plugin registering providers for digital input, digital output, I²C, SPI and PWM
+  ru:
+    subtitle: Java 25+ · Аппаратные интерфейсы
+    description: Я переписал свою библиотеку GPIO в виде плагина для Pi4J 4. Он обращается к аппаратным интерфейсам Linux через Java Foreign Function & Memory API. Прямо из Java можно обработать нажатие кнопки, опросить датчик по I²C или SPI и отрегулировать скорость вентилятора с помощью аппаратного ШИМ.
+    alt: В коде плагина Pi4J FFM регистрируются обработчики цифрового ввода и вывода, I²C, SPI и ШИМ
+
+- id: native-memory-processor
+  title: Native Memory Processor
+  github: https://github.com/DigitalSmile/native-memory-processor
+  image: /assets/img/nmp.png
+  width: 1641
+  height: 459
+  en:
+    subtitle: Java 22+ · Code generation
+    description: I built this annotation processor to cut down on the repetitive code needed to call C functions from Java. At compile time, it reads C headers and generates Java bindings. In this example, an annotated interface maps the Linux gpiochip_info structure to a Java type and declares an ioctl call.
+    alt: Java annotations mapping gpiochip_info from the Linux GPIO header to ChipInfo and declaring an ioctl call
+  ru:
+    subtitle: Java 22+ · Генерация кода
+    description: Я написал этот обработчик аннотаций, чтобы не повторять вручную в Java описания функций и структур на C. При компиляции он читает заголовочные файлы и генерирует Java-код. В примере аннотации сопоставляют структуру gpiochip_info из Linux с типом ChipInfo и описывают вызов ioctl.
+    alt: Аннотации Java для структуры gpiochip_info из заголовочного файла Linux и вызова ioctl
+
+- id: gpio
+  title: GPIO
+  github: https://github.com/DigitalSmile/gpio
+  image: /assets/img/gpio.png
+  width: 553
+  height: 249
+  en:
+    subtitle: Java 22+ · Archived
+    description: My first Java library for controlling single-board computers. The example opens an SPI bus, sets up the power and reset pins and waits for a device to become ready. I keep this version for readers following my 2024 talk. For new projects, I recommend Pi4J.
+    alt: Java code opening an SPI bus, configuring four GPIO pins and polling the busy pin
+  ru:
+    subtitle: Java 22+ · В архиве
+    description: Моя первая Java-библиотека для работы с одноплатными компьютерами. В примере я открываю шину SPI, настраиваю выводы питания и сброса и жду, пока устройство будет готово. Оставил эту версию для тех, кто повторяет примеры из доклада 2024 года. Для новых проектов рекомендую Pi4J.
+    alt: Код на Java открывает шину SPI, настраивает четыре вывода GPIO и опрашивает вывод busy
+
+- id: hexagon
+  title: Hexagon
+  github: https://github.com/DigitalSmile/hexagon
+  image: /assets/img/hexagon.png
+  width: 875
+  height: 349
+  en:
+    subtitle: Java 17+ · Geometry
+    description: A Java library for building hexagonal grids with flat or pointed tops. It handles the geometry and leaves drawing to the application. For a strategy game, you can ask for every tile along a line between two units to check whether terrain blocks their view.
+    alt: Two staggered rows of hexagonal tiles labeled with three coordinates, with the origin highlighted in blue
+  ru:
+    subtitle: Java 17+ · Геометрия
+    description: Библиотека строит сетки из шестиугольников, обращённых вверх гранью или вершиной. Она отвечает за геометрию, а отрисовка остаётся за приложением. Например, в стратегии можно получить все клетки на линии между двумя отрядами и проверить, не закрывает ли им обзор рельеф.
+    alt: Два ряда шестиугольных ячеек с тремя координатами в каждой, начало координат выделено голубым
