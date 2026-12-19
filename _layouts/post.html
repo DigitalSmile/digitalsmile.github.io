@@ -12,11 +12,4 @@ layout: default
     {% for tag in page.tags %}<a href="{{ prefix }}/tags/{{ tag | slugify }}/">#{{ tag }}</a>{% endfor %}
   </div>
   <p class="meta">© {{ site.title }} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-  {% if page.comments %}
-    <script src="https://giscus.app/client.js" data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}"
-      data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}"
-      data-mapping="specific" data-term="{{ page.discussion | default: path | escape }}"
-      data-lang="{{ lang }}" data-theme="preferred_color_scheme" data-loading="lazy" data-reactions-enabled="1"
-      crossorigin="anonymous" async></script>
-  {% endif %}
 </article>

@@ -7,12 +7,6 @@ github: https://github.com/DigitalSmile
 linkedin: https://www.linkedin.com/in/nick-gritsenko/
 google_verification: dVNC96xzNv0mXuYGiX6LKRXl_X01KE6GFEb_5LEyx_E
 yandex_verification: 627ac81c8f74ec3a
-goatcounter: digitalsmile-gh
-giscus:
-  repo: digitalsmile/digitalsmile.github.io
-  repo_id: R_kgDOMT4avg
-  category: General
-  category_id: DIC_kwDOMT4avs4CgtxL
 
 plugins:
   - jekyll-sitemap
@@ -30,15 +24,11 @@ defaults:
   - scope: { path: "", type: posts }
     values:
       layout: post
-      comments: true
       permalink: /posts/:title/
   - scope: { path: "en", type: posts }
     values:
       lang: en
       layout: post
-      comments: true
       permalink: /en/posts/:title/
-  - scope: { path: "_drafts" }
-    values: { comments: false }
 
 exclude: [docs, tools, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, node_modules]

@@ -3,7 +3,6 @@ title: Ферма Raspberry Pi, часть 1
 author: digitalsmile
 lang: ru
 image: /assets/img/farm.png
-discussion: Ферма RaspberryPi, часть 1 | Nick Gritsenko
 description: Как я выбирал платы и накопители для домашней серверной стойки на Compute Module 4.
 date: 2024-06-27
 categories: [RP4-farm]

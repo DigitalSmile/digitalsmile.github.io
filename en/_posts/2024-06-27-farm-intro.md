@@ -4,7 +4,6 @@ author: digitalsmile
 description: Why I decided to build a miniature server rack at home, how I chose the Compute Module 4 and what went wrong with my first NVMe drives.
 date: 2024-06-27
 lang: en
-discussion: Ферма RaspberryPi, часть 1 | Nick Gritsenko
 permalink: /en/posts/farm-intro/
 image: /assets/img/farm.png
 categories: [RP4-farm]
