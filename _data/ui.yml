@@ -16,7 +16,9 @@ en:
   watch: Watch recording
   event: Event
   slides: Slides
-  recording: In Russian
+  recording:
+    en: In English
+    ru: In Russian
   farm: About the cluster
   interview: Interview
   read: Read the article
@@ -46,7 +48,9 @@ ru:
   watch: Смотреть запись
   event: Мероприятие
   slides: Слайды
-  recording: На русском
+  recording:
+    en: На английском
+    ru: На русском
   farm: О ферме
   interview: Интервью
   read: Читать статью

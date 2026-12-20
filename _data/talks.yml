@@ -1,6 +1,23 @@
+- id: pi4j-interview
+  event: Pi4J
+  date: 2026-03-06
+  language: en
+  image: /assets/img/pi4j-interview.jpg
+  video: https://www.youtube.com/watch?v=4elclflGac8
+  url: https://www.pi4j.com/video/20260306-live-stream-v4-nick/
+  en:
+    title: Controlling Electronics with Java 25 and the FFM API using Pi4J V4
+    summary: In an interview with Frank Delporte, I explain how my GPIO library became a Pi4J plugin.
+    description: We discuss how the plugin uses Java’s Foreign Function & Memory API to control GPIO pins on the Raspberry Pi and other Linux boards.
+  ru:
+    title: Управление электроникой с помощью Java 25, FFM API и Pi4J 4
+    summary: В интервью Фрэнку Дельпорту рассказываю, как моя библиотека для работы с GPIO стала плагином для Pi4J.
+    description: Обсуждаем, как плагин использует Foreign Function & Memory API для управления выводами GPIO на Raspberry Pi и других платах под Linux.
+
 - id: infra-conf-2025
   event: infra.conf 2025
   date: 2025-06-05
+  language: ru
   image: /assets/img/infra-conf-2025.jpg
   video: https://www.youtube.com/watch?v=PDDUxU4SO3o&list=PL6SDgjk_qgRTrrFTw2mrGbYovEKstLutx&index=3
   url: https://infra.yandex.ru/event/infraconf2025
@@ -17,6 +34,7 @@
 - id: java-ffm
   event: Yandex Java Subbotnik
   date: 2024-06-29
+  language: ru
   image: /assets/img/ya-subbotnik-java-29-06-2024.png
   video: https://youtu.be/RSAUMvkug4A?t=17543
   url: https://events.yandex.ru/events/java-subbotnik-novosibirsk/
@@ -30,6 +48,7 @@
 - id: iac
   event: Yandex Infrastructure Subbotnik
   date: 2024-02-17
+  language: ru
   image: /assets/img/ya-subbotnik-infra-17-02-2024.png
   video: https://www.youtube.com/watch?v=_KWxziTx4cE&t=13025s
   url: https://infra.yandex.ru/event/itsubotnik-yandex-infrastructure-moscow-17-02-2024

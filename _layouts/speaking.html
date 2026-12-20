@@ -10,7 +10,7 @@ layout: default
       <span aria-hidden="true">▶</span>
     </a>
     <div>
-      <div class="eyebrow">{{ talk.event }} · <time datetime="{{ talk.date }}">{{ talk.date | date: '%d.%m.%Y' }}</time> · {{ ui.recording }}</div>
+      <div class="eyebrow">{{ talk.event }} · <time datetime="{{ talk.date }}">{{ talk.date | date: '%d.%m.%Y' }}</time> · {{ ui.recording[talk.language] }}</div>
       <h2>{{ talk[lang].title }}</h2>
       <p>{{ talk[lang].summary }} {{ talk[lang].description }}</p>
       <div class="actions">

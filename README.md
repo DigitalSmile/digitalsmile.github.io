@@ -8,7 +8,7 @@ Open `/?lang=ru` to preview Russian regardless of browser preferences.
 
 - **Welcome** copy lives in [Russian](index.md) and [English](en/index.md).
 - **Projects** live in [projects.yml](_data/projects.yml). The `goldberry` entry supplies the homepage artwork and the project screenshot. For each screenshot, supply `image`, its original `width` and `height`, and `alt` in both languages. Keep Tavern descriptive and omit external links and game assets.
-- **Talks** live in [talks.yml](_data/talks.yml), newest first. The homepage shows the first entry. Update both language blocks in the same record.
+- **Talks** live in [talks.yml](_data/talks.yml), newest first. The homepage shows the first entry. Set `language` to the recording’s language (`en` or `ru`) and update both language blocks in the same record.
 - **Résumé** copy lives in [Russian](_tabs/about.md) and [English](en/about.md).
 - **Articles** live in `_posts/` and `en/_posts/`. Use matching `YYYY-MM-DD-slug.md` filenames. Supply `title`, `description`, `lang`, `tags` and `categories`. The image is optional. Set `published: false` on unfinished translations. Source files in this repository are public.
 - **Navigation and labels** live in [ui.yml](_data/ui.yml). Shared layouts are in `_layouts/` and styling in [site.css](assets/site.css).
