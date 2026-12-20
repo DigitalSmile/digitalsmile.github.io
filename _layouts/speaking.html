@@ -6,18 +6,14 @@ layout: default
 {% for talk in site.data.talks %}
   <article class="talk" id="{{ talk.id }}">
     <a class="video" href="{{ talk.video | escape }}" aria-label="{{ ui.watch }} · {{ talk[lang].title | escape }}">
-      <img src="{{ talk.image }}" alt="">
+      {% include list-image.html item=talk %}
       <span aria-hidden="true">▶</span>
     </a>
     <div>
-      <div class="eyebrow">{{ talk.event }} · <time datetime="{{ talk.date }}">{{ talk.date | date: '%d.%m.%Y' }}</time> · {{ ui.recording[talk.language] }}</div>
-      <h2>{{ talk[lang].title }}</h2>
+      {% include talk-meta.html %}
+      <h2><a href="{{ prefix }}/speaking/{{ talk.id }}/">{{ talk[lang].title | escape }}</a></h2>
       <p>{{ talk[lang].summary }} {{ talk[lang].description }}</p>
-      <div class="actions">
-        <a href="{{ talk.video | escape }}">{{ ui.watch }} ↗</a>
-        {% if talk.slides %}<a href="{{ talk.slides }}">{{ ui.slides }} ↗</a>{% endif %}
-        <a href="{{ talk.url }}">{{ ui.event }} ↗</a>
-      </div>
+      {% include talk-links.html %}
     </div>
   </article>
 {% endfor %}

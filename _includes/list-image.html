@@ -1,0 +1,7 @@
+<img src="{{ include.item.thumbnail | default: include.item.image }}" alt=""
+  {% if include.item.width %}width="{{ include.item.width }}" height="{{ include.item.height }}"{% endif %}
+  {% if include.item.thumbnail and include.item.width %}
+    srcset="{{ include.item.thumbnail }} 480w, {{ include.item.image }} {{ include.item.width }}w"
+    sizes="(max-width: 800px) 91vw, min(32.4vw, 403px)"
+  {% endif %}
+  {% unless forloop.first %}loading="lazy"{% endunless %}>

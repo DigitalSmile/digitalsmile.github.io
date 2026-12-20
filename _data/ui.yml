@@ -4,8 +4,12 @@ en:
     projects: Projects
     speaking: Talks
     about: Résumé
-  description: Nick Gritsenko’s projects, talks and writing about Java, desktop interfaces and infrastructure.
+  author: Nick Gritsenko
+  description: I’m Nick Gritsenko. I build Java tools, experiment with a Raspberry Pi cluster and share what I learn about hardware and developer platforms.
+  topic_description: "Articles by Nick Gritsenko filed under “%s”, starting with %s."
   skip: Skip to content
+  suggestion: Read in English
+  dismiss: Dismiss language suggestion
   theme: Toggle light and dark theme
   featured: Featured project
   explore: Visit Goldberry
@@ -13,6 +17,7 @@ en:
   full_size: Open full-size image
   article: Latest article
   talk: Latest talk
+  notes: Talk notes
   watch: Watch recording
   event: Event
   slides: Slides
@@ -36,8 +41,12 @@ ru:
     projects: Проекты
     speaking: Доклады
     about: Резюме
-  description: Проекты, доклады и статьи Николая Гриценко о Java, настольных приложениях и инфраструктуре.
+  author: Николай Гриценко
+  description: Я Николай Гриценко. Пишу инструменты на Java, собираю домашнюю ферму на Raspberry Pi и делюсь опытом работы с оборудованием и платформами для разработчиков.
+  topic_description: "Статьи Николая Гриценко по теме «%s». Последняя публикация — «%s»."
   skip: К содержанию
+  suggestion: Читать по-русски
+  dismiss: Скрыть подсказку о языке
   theme: Переключить светлую и тёмную тему
   featured: Главный проект
   explore: Сайт Goldberry
@@ -45,6 +54,7 @@ ru:
   full_size: Открыть изображение в полном размере
   article: Последняя статья
   talk: Последний доклад
+  notes: О докладе
   watch: Смотреть запись
   event: Мероприятие
   slides: Слайды

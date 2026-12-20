@@ -1,13 +1,14 @@
 ---
 layout: farm
-title: Ферма на Raspberry Pi
-image: /assets/img/farm.png
+title: Raspberry Pi cluster
+description: Inside my four-node Raspberry Pi Compute Module 4 Lite cluster, including the NVMe drives that booted over USB but failed on PCIe.
+image: /assets/img/farm.webp
 ---
 
-Я хотел разобраться, как устроена серверная стойка, и собрал её настольную версию. В каждом узле стоит Raspberry Pi Compute Module 4 Lite с 8 ГБ памяти. Для хранилища я выбрал NVMe, для связи между узлами — гигабитный Ethernet.
+I wanted to understand how a server rack works, so I built a desktop version. Each node uses a Raspberry Pi Compute Module 4 Lite with 8 GB of RAM. I chose NVMe for storage and gigabit Ethernet to connect the nodes.
 
-## Что выяснилось при сборке
+## What I learned during the build
 
-Все шесть накопителей одной модели работали через USB, но при прямом подключении к плате Waveshare система загрузилась только с двух. После замены на Transcend TS256GMTE300S проблема исчезла. Ход эксперимента и логи загрузки я сохранил в [обсуждении с разработчиками прошивки](https://github.com/raspberrypi/rpi-eeprom/issues/505).
+All six drives of the same model worked over USB. Only two booted when connected directly to the Waveshare board. Switching to Transcend TS256GMTE300S drives solved the problem for me. I shared the experiment and the boot logs in [a discussion with the firmware developers](https://github.com/raspberrypi/rpi-eeprom/issues/505).
 
-Управление платами из Java стало темой [доклада о FFM API](/speaking/#java-ffm) и привело к работе над [плагином для Pi4J](/projects/#pi4j).
+Controlling these boards from Java led to my [talk on the FFM API](/speaking/java-ffm/) and my work on [a Pi4J plugin](/projects/#pi4j).

@@ -1,9 +1,20 @@
 {% include locale.html %}
 {% assign path = page.url %}
-{% if lang == 'en' %}{% assign path = path | remove_first: '/en' %}{% endif %}
-{% assign en_url = '/en' | append: path %}
+{% if lang == 'ru' %}{% assign path = path | remove_first: '/ru' %}{% endif %}
+{% assign ru_url = '/ru' | append: path %}
+{% if lang == 'en' %}
+  {% assign other_lang = 'ru' %}
+  {% assign translation = ru_url %}
+{% else %}
+  {% assign other_lang = 'en' %}
+  {% assign translation = path %}
+{% endif %}
+{% if page.unpaired %}
+  {% assign translation = '/blog/' %}
+  {% if lang == 'en' %}{% assign translation = '/ru/blog/' %}{% endif %}
+{% endif %}
 {% assign description = page.description | default: ui.description | escape %}
-{% capture title %}{% unless page.layout == 'home' %}{{ page.title | escape }} · {% endunless %}{{ site.title }}{% endcapture %}
+{% capture title %}{{ page.title | escape }}{% unless page.layout == 'home' %} · {{ ui.author }}{% endunless %}{% endcapture %}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -15,8 +26,8 @@
   <meta name="yandex-verification" content="{{ site.yandex_verification }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% unless page.unpaired %}
-  <link rel="alternate" hreflang="ru" href="{{ path | absolute_url }}">
-  <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ path | absolute_url }}">
+  <link rel="alternate" hreflang="ru" href="{{ ru_url | absolute_url }}">
   {% if path == '/' %}<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">{% endif %}
   {% endunless %}
   <link rel="alternate" type="application/atom+xml" href="{{ prefix }}/feed.xml" title="{{ site.title }}">
@@ -25,17 +36,17 @@
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ page.image | default: '/assets/avatar.jpeg' | absolute_url }}">
+  {% include structured-data.html %}
   <link rel="icon" href="/assets/img/favicons/favicon.ico">
   <script>
     try {
       if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
     } catch {}
     {% if page.url == '/' %}
-    if (!new URLSearchParams(location.search).has('lang') && !location.hash) {
-      let choice;
-      try { choice = localStorage.language; } catch {}
-      const languages = (navigator.languages || [navigator.language]).map(code => code.split('-')[0]);
-      if ((choice || languages.find(code => ['en', 'ru'].includes(code)) || 'en') === 'en') location.replace('/en/' + location.search);
+    const params = new URLSearchParams(location.search);
+    if (params.get('lang') === 'ru') {
+      params.delete('lang');
+      location.replace('/ru/' + (params.size ? '?' + params : '') + location.hash);
     }
     {% endif %}
   </script>
@@ -60,20 +71,20 @@
   {% endif %}
   <a href="#main" class="skip">{{ ui.skip }}</a>
   <header class="mast wrap">
-    <a class="brand" href="{{ prefix }}/{% if lang == 'ru' %}?lang=ru{% endif %}">
-      <img src="/assets/avatar.jpeg" width="46" height="46" alt="">
+    <a class="brand" href="{{ prefix }}/">
+      <img src="/assets/avatar.webp" width="46" height="46" alt="">
       {{ site.title }}
     </a>
     <nav aria-label="{{ ui.menu }}">
       {% for item in ui.nav %}
         {% assign section = '/' | append: item[0] | append: '/' %}
-        <a href="{{ prefix }}{{ section }}"{% if path == section %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+        <a href="{{ prefix }}{{ section }}"{% if path == section %} aria-current="page"{% elsif page.layout == 'talk' and item[0] == 'speaking' %} aria-current="location"{% endif %}>{{ item[1] }}</a>
       {% endfor %}
     </nav>
     <div class="options">
       <span class="languages">
-        {% if lang == 'ru' %}<b>RU</b><a data-lang="en" lang="en" href="{% if page.unpaired %}/en/blog/{% else %}{{ en_url }}{% endif %}" aria-label="English">EN</a>
-        {% else %}<a data-lang="ru" lang="ru" href="{% if page.unpaired %}/blog/{% else %}{{ path }}{% if path == '/' %}?lang=ru{% endif %}{% endif %}" aria-label="Русский">RU</a><b>EN</b>{% endif %}
+        {% if lang == 'en' %}<b>EN</b><a data-lang="ru" lang="ru" href="{{ translation }}" aria-label="Русский">RU</a>
+        {% else %}<a data-lang="en" lang="en" href="{{ translation }}" aria-label="English">EN</a><b>RU</b>{% endif %}
       </span>
       <button class="theme" hidden type="button" aria-label="{{ ui.theme }}" title="{{ ui.theme }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -83,6 +94,12 @@
       </button>
     </div>
   </header>
+  {% unless page.unpaired %}
+  <div class="language-hint wrap" lang="{{ other_lang }}" hidden>
+    <a data-lang="{{ other_lang }}" href="{{ translation }}">{{ site.data.ui[other_lang].suggestion }} →</a>
+    <button type="button" aria-label="{{ site.data.ui[other_lang].dismiss }}">×</button>
+  </div>
+  {% endunless %}
   <main class="wrap" id="main">{{ content }}</main>
   <footer class="wrap">
     <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>

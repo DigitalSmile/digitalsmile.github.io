@@ -3,58 +3,172 @@
   date: 2026-03-06
   language: en
   image: /assets/img/pi4j-interview.jpg
+  thumbnail: /assets/img/pi4j-interview-thumb.webp
+  width: 1280
+  height: 720
   video: https://www.youtube.com/watch?v=4elclflGac8
+  embed: https://www.youtube-nocookie.com/embed/4elclflGac8
+  uploaded: "2026-03-06T16:08:07-08:00"
   url: https://www.pi4j.com/video/20260306-live-stream-v4-nick/
   en:
     title: Controlling Electronics with Java 25 and the FFM API using Pi4J V4
     summary: In an interview with Frank Delporte, I explain how my GPIO library became a Pi4J plugin.
-    description: We discuss how the plugin uses Java’s Foreign Function & Memory API to control GPIO pins on the Raspberry Pi and other Linux boards.
+    description: We explore how Java 25 and the Pi4J FFM plugin let you control GPIO pins on a Raspberry Pi and other Linux boards.
+    notes: |
+      ## When C calls back into Java
+
+      In the [sorting example](https://dev.java/learn/ffm/upcall/) from the interview, calls go both ways through Java’s Foreign Function & Memory API. Java hands an array to the C library’s `qsort` function. Each time the sort needs to compare two elements, it calls a comparator written in Java.
+
+      The call to `qsort` is a *downcall*. The callback into Java is an *upcall*. The comparator receives two memory addresses, so it needs to know how to read the values stored there.
+
+      ## From a Java method to a GPIO pin
+
+      Take an LED wired to a Raspberry Pi. The application asks Pi4J to set a digital output high. Underneath, the plugin packs the new value into the memory layout that Linux expects and calls `ioctl` through FFM. The application never has to deal with the layout of that C structure.
+
+      I describe that boundary in more detail in the [written interview](https://www.pi4j.com/blog/2026/20260220-interview-nick-ffm/). To try it on your own board, start with the [FFM provider guide](https://www.pi4j.com/documentation/providers/ffm/) and check the GPIO controller and line numbers for your model.
   ru:
     title: Управление электроникой с помощью Java 25, FFM API и Pi4J 4
     summary: В интервью Фрэнку Дельпорту рассказываю, как моя библиотека для работы с GPIO стала плагином для Pi4J.
-    description: Обсуждаем, как плагин использует Foreign Function & Memory API для управления выводами GPIO на Raspberry Pi и других платах под Linux.
+    description: Обсуждаем, как с помощью Java 25 и плагина Pi4J FFM управлять выводами GPIO на Raspberry Pi и других платах под Linux.
+    notes: |
+      ## Когда код на C вызывает Java
+
+      В [примере с сортировкой](https://dev.java/learn/ffm/upcall/) из интервью вызовы через Foreign Function & Memory API идут в обе стороны. Из Java мы передаём массив функции `qsort` из стандартной библиотеки C. Каждый раз, когда нужно сравнить два элемента, `qsort` вызывает компаратор, написанный на Java.
+
+      Вызов `qsort` из Java называется *downcall*, а обратный вызов компаратора — *upcall*. Компаратор получает два адреса в памяти, поэтому ему нужно знать, как прочитать значения по этим адресам.
+
+      ## От метода на Java до вывода GPIO
+
+      Возьмём светодиод, подключённый к Raspberry Pi. Приложение просит Pi4J выставить высокий уровень на цифровом выходе. Плагин записывает новое значение в память в том формате, который ожидает Linux, и через FFM вызывает `ioctl`. Разработчику приложения не нужно знать, как устроена соответствующая структура на C.
+
+      Об этой части плагина я подробнее рассказал в [текстовом интервью](https://www.pi4j.com/blog/2026/20260220-interview-nick-ffm/). Если хотите повторить пример, начните с [руководства по настройке FFM](https://www.pi4j.com/documentation/providers/ffm/) и уточните номера контроллера и линии GPIO для своей платы.
 
 - id: infra-conf-2025
   event: infra.conf 2025
   date: 2025-06-05
   language: ru
   image: /assets/img/infra-conf-2025.jpg
+  thumbnail: /assets/img/infra-conf-2025-thumb.webp
+  width: 1280
+  height: 720
   video: https://www.youtube.com/watch?v=PDDUxU4SO3o&list=PL6SDgjk_qgRTrrFTw2mrGbYovEKstLutx&index=3
+  embed: https://www.youtube-nocookie.com/embed/PDDUxU4SO3o
+  uploaded: "2025-06-17T14:41:48-07:00"
   url: https://infra.yandex.ru/event/infraconf2025
   slides: https://disk.yandex.ru/i/xJvpHACtKPQ8Rg
   en:
     title: All Roads Lead to the Platform
     summary: When a service fails, which applications are affected and who’s on call?
-    description: Alexander Nikolaichev and I show how Yandex’s internal developer platform connects existing infrastructure tools. We map the last hour of network traffic to applications so engineers can trace a spike to its source and reach the right team. We also explain why teams needed several ways to adopt the platform.
+    description: Alexander Nikolaichev and I show how Yandex’s internal developer platform uses network traffic to trace a spike in requests to the application behind it.
+    notes: |
+      ## One application, many tools
+
+      At the time of the talk, Yandex had 13,000 microservices and more than 50 infrastructure services. A developer trying to diagnose a failure might start with a load balancer in one tool and have to find the deployment and its owner in two others.
+
+      Our starting point was the application. Background processes collected information from the existing tools and used a set of rules to work out which resources belonged together. Teams could bring their existing resources onto the platform. We offered several migration paths because teams managed their infrastructure in different ways.
+
+      ## Who is still calling this service?
+
+      Slides 49–59 show how we matched IP addresses to applications and load balancers. We then used the last hour of traffic to draw a graph of which applications had actually talked to each other.
+
+      During an incident, you can follow an incoming connection back to the application that sent the requests and find its on-call team. The same graph helps when retiring a service. One incoming connection is enough to find a caller you missed. An empty hour tells you much less if a client only runs once a day.
   ru:
     title: Все дороги ведут в платформу
     summary: Как понять, какие приложения затронул сбой и кому звонить?
-    description: Вместе с Александром Николаичевым показываем, как внутренняя платформа Яндекса объединяет инструменты инфраструктуры. По сетевому трафику за последний час строим граф связей между приложениями, находим источник всплеска запросов и дежурную команду. Объясняем, почему для перехода на платформу понадобилось несколько сценариев.
+    description: Вместе с Александром Николаичевым показываем, как внутренняя платформа Яндекса помогает по сетевому трафику найти приложение, вызвавшее всплеск запросов.
+    notes: |
+      ## Одно приложение в разных инструментах
+
+      На момент доклада в Яндексе было 13 тысяч микросервисов и больше 50 инфраструктурных сервисов. Разбираясь в причинах сбоя, разработчик мог начать с балансировщика в одном инструменте, найти деплой в другом, а за контактами ответственных пойти в третий.
+
+      Мы решили собрать эти сведения вокруг приложения. Фоновые процессы опрашивали инфраструктурные сервисы и по набору правил определяли, какие ресурсы относятся к одному приложению. Команды по-разному управляли своей инфраструктурой, поэтому мы предложили несколько способов подключить к платформе уже работающие ресурсы.
+
+      ## Кто ещё ходит в этот сервис?
+
+      На слайдах 49–59 показываем, как мы сопоставили IP-адреса с приложениями и балансировщиками. Затем по трафику за последний час построили граф реальных связей между приложениями.
+
+      Во время инцидента по входящему соединению можно найти приложение, откуда пришли запросы, и связаться с дежурным. Тот же граф полезен перед отключением старого сервиса. Одного соединения хватит, чтобы заметить забытого клиента. А вот час без трафика мало о чём говорит, если клиент запускается раз в сутки.
 
 - id: java-ffm
   event: Yandex Java Subbotnik
   date: 2024-06-29
   language: ru
   image: /assets/img/ya-subbotnik-java-29-06-2024.png
+  width: 704
+  height: 388
   video: https://youtu.be/RSAUMvkug4A?t=17543
+  embed: https://www.youtube-nocookie.com/embed/RSAUMvkug4A?start=17571
+  uploaded: "2024-06-29T05:42:49-07:00"
   url: https://events.yandex.ru/events/java-subbotnik-novosibirsk/
   en:
     title: Calling native libraries from Java on Raspberry Pi
     description: I use my home cluster to show how Java’s Foreign Function & Memory API lets me call native libraries and control a Raspberry Pi.
+    notes: |
+      ## What crosses the Java boundary?
+
+      I built [a small Raspberry Pi cluster](/farm/) to experiment with hardware. When I wanted to control it from Java, I needed a way to call the same Linux interfaces a C program would use.
+
+      With Java 22’s FFM API I can look up a function in the C library, describe its arguments and return type, and call it from Java. If the function expects a pointer to a structure, I also need to lay out the fields in memory at the offsets the native code expects.
+
+      ## A practical example from my e-ink display
+
+      In my [display driver](https://github.com/DigitalSmile/e-ink-display/blob/5d1d73d09117a921b5ce576f282085d14eaf9415/src/main/java/org/digitalsmile/eink/controllers/EPD266B.java#L161-L211), commands and image data travel over the same SPI bus. How does the display tell them apart? I set GPIO 25 low for a command and high for data. I read GPIO 24 to check whether the display is busy.
+
+      I’ve kept the [original GPIO library](/projects/#gpio) for readers following the 2024 code. For a new project, see how I adapted it for [Pi4J 4](/speaking/pi4j-interview/).
   ru:
     title: Java FFM API — работаем с нативными библиотеками на Raspberry Pi
     description: На примере своей домашней фермы показываю, как вызывать нативные функции из Java и управлять Raspberry Pi через Foreign Function & Memory API.
+    notes: |
+      ## Что нужно знать о функции на C
+
+      Я собрал [домашнюю ферму на Raspberry Pi](/ru/farm/), чтобы экспериментировать с оборудованием. Когда захотелось управлять им из Java, понадобился доступ к тем же интерфейсам Linux, которыми пользуются программы на C.
+
+      С помощью FFM API в Java 22 можно найти функцию в библиотеке C, описать типы её аргументов и результата, а затем вызвать из Java. Если функция принимает указатель на структуру, нужно ещё разложить поля в памяти по тем смещениям, которые ожидает нативный код.
+
+      ## Пример из моего драйвера дисплея на электронных чернилах
+
+      В моём [драйвере дисплея](https://github.com/DigitalSmile/e-ink-display/blob/5d1d73d09117a921b5ce576f282085d14eaf9415/src/main/java/org/digitalsmile/eink/controllers/EPD266B.java#L161-L211) команды и данные изображения идут по одной шине SPI. Как дисплей отличает их друг от друга? Для команды я выставляю низкий уровень на GPIO 25, а для данных — высокий. По состоянию GPIO 24 я проверяю, занят ли дисплей.
+
+      Для тех, кто повторяет примеры 2024 года, я сохранил [исходную библиотеку GPIO](/ru/projects/#gpio). Если начинаете новый проект, посмотрите, как я перенёс её в [Pi4J 4](/ru/speaking/pi4j-interview/).
 
 - id: iac
   event: Yandex Infrastructure Subbotnik
   date: 2024-02-17
   language: ru
   image: /assets/img/ya-subbotnik-infra-17-02-2024.png
+  width: 573
+  height: 242
   video: https://www.youtube.com/watch?v=_KWxziTx4cE&t=13025s
+  embed: https://www.youtube-nocookie.com/embed/_KWxziTx4cE?start=13025&end=16318
+  uploaded: "2024-02-17T07:09:47-08:00"
   url: https://infra.yandex.ru/event/itsubotnik-yandex-infrastructure-moscow-17-02-2024
   en:
     title: Making sense of infrastructure as code
     description: How should we store infrastructure configuration in code? I compare popular approaches and walk through the differences between Terraform and Yandex’s own tools.
+    notes: |
+      ## Who puts the third replica back?
+
+      Suppose the configuration in Git specifies three replicas of a service. Someone changes the live replica count to two. The file still says three. What happens next depends on how the configuration reaches the cluster.
+
+      With Terraform, a new `plan` can reveal the difference and an `apply` can restore the desired count. A Kubernetes controller continuously compares the running state with the specification it has received. If that specification still says three, the controller can replace a missing replica. If someone edited the specification itself, something has to sync it with Git again.
+
+      ## How Yandex applies a change
+
+      In my [follow-up article on Habr](https://habr.com/ru/companies/yandex/articles/911878/) I walk through a service with containers, load balancing and monitoring. The command `infractl make` assembles the specifications and `infractl put` submits them. Admission webhooks check the request before controllers work on the individual resources.
+
+      The [audience questions](https://www.youtube.com/watch?v=_KWxziTx4cE&t=14672s) begin at 4:04:32 in the full recording.
   ru:
     title: Инфраструктура как код — разбираемся в терминах
     description: Как хранить конфигурацию инфраструктуры в коде? Разбираю популярные подходы и сравниваю инструменты Яндекса с Terraform.
+    notes: |
+      ## Кто вернёт третью реплику?
+
+      Допустим, в Git для сервиса прописаны три реплики. Кто-то вручную уменьшил их количество в кластере до двух. В файле по-прежнему указано три. Что произойдёт дальше, зависит от того, как конфигурация попадает в кластер.
+
+      В Terraform следующий запуск `plan` может показать расхождение, а `apply` — вернуть нужное число реплик. Контроллер Kubernetes постоянно сверяет состояние кластера с полученной спецификацией. Если в ней указаны три реплики, он может создать недостающую. Если же кто-то изменил саму спецификацию в кластере, её ещё нужно синхронизировать с Git.
+
+      ## Как Яндекс применяет изменения
+
+      В [статье по мотивам доклада](https://habr.com/ru/companies/yandex/articles/911878/) я разбираю пример сервиса с контейнерами, балансировкой и мониторингом. Команда `infractl make` собирает спецификации, а `infractl put` отправляет их на применение. Вебхуки проверяют запрос, после чего контроллеры начинают работать с отдельными ресурсами.
+
+      [Ответы на вопросы](https://www.youtube.com/watch?v=_KWxziTx4cE&t=14672s) начинаются на отметке 4:04:32 в полной записи встречи.

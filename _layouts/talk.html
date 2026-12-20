@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% include locale.html %}
+{% assign talk = page.talk %}
+<article class="prose">
+  <a class="eyebrow" href="{{ prefix }}/speaking/#{{ talk.id }}">← {{ ui.nav.speaking }}</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% include talk-meta.html %}
+  <iframe class="recording" src="{{ talk.embed | escape }}" title="{{ page.title | escape }}" allowfullscreen></iframe>
+  {% include talk-links.html %}
+  <p>{{ talk[lang].summary }} {{ page.description }}</p>
+  {{ talk[lang].notes | markdownify }}
+</article>

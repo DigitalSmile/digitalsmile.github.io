@@ -50,6 +50,9 @@ nav a { padding-block: 10px }
 .languages { font-size: .8125rem; font-weight: 540; border-radius: 9px; background: var(--soft); padding: 3px }
 .languages > * { text-align: center; min-width: 37px; padding: 4px 7px }
 .languages b { border-radius: 6px; background: var(--paper); box-shadow: 0 1px 3px #0002 }
+.language-hint { display: flex; align-items: center; justify-content: end; gap: .4rem; margin-top: .5rem; font-size: .875rem; color: var(--accent) }
+.language-hint a { text-decoration: underline }
+.language-hint button { color: var(--subtle); background: none; border: 0; font-size: 1.2rem; padding: 4px 8px; cursor: pointer }
 .theme { display: grid; place-items: center; color: var(--body); background: none; padding: 9px; border: 0; cursor: pointer }
 .theme:hover { color: var(--accent) }
 .sun, [data-theme="dark"] .moon { display: none }
@@ -140,6 +143,7 @@ footer span { margin-right: auto }
 .video img { width: 100%; border-radius: 12px }
 .video span { position: absolute; bottom: 10px; right: 10px; background: #151b18ed; color: white; border-radius: 10px; padding: 5px 16px }
 .video:hover span { background: #365540 }
+.recording { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; margin-top: 1.5rem; background: var(--soft) }
 .blog-header { justify-content: space-between; flex-wrap: wrap }
 #search { padding: 12px 16px; background: var(--soft); border-radius: 8px; border: 1px solid var(--line); color: inherit; font: inherit; width: min(18rem,100%) }
 #search::placeholder { color: var(--subtle) }

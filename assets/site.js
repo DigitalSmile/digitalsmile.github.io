@@ -1,7 +1,27 @@
-const language = document.querySelector('a[data-lang]');
-language.addEventListener('click', () => {
-  try { localStorage.language = language.dataset.lang; } catch {}
-});
+const hint = document.querySelector('.language-hint');
+function rememberLanguage(lang) {
+  try { localStorage.language = lang; } catch {}
+  if (hint) hint.hidden = true;
+}
+
+for (const link of document.querySelectorAll('a[data-lang]')) {
+  link.addEventListener('click', () => rememberLanguage(link.dataset.lang));
+}
+
+if (hint) {
+  const languages = navigator.languages || [navigator.language];
+  let preferred = languages.map(code => code.split('-')[0]).find(code => code === 'en' || code === 'ru');
+  let shown = false;
+  try {
+    preferred = localStorage.language || preferred;
+    shown = sessionStorage.languageHint === hint.lang;
+  } catch {}
+  if (!shown && preferred === hint.lang) {
+    hint.hidden = false;
+    try { sessionStorage.languageHint = hint.lang; } catch {}
+    hint.querySelector('button').addEventListener('click', () => rememberLanguage(document.documentElement.lang));
+  }
+}
 
 const theme = document.querySelector('.theme');
 theme.hidden = false;

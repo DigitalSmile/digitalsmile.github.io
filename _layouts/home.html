@@ -13,7 +13,7 @@ layout: default
   <section>
     <a class="section-link" href="{{ prefix }}/blog/">{{ ui.article }} <span aria-hidden="true">→</span></a>
     <a href="{{ post.url }}" class="story">
-      {% if post.image %}<img src="{{ post.image }}" alt="">{% endif %}
+      {% if post.image %}<img src="{{ post.thumbnail | default: post.image }}" alt="" loading="lazy"{% if post.width %} width="{{ post.width }}" height="{{ post.height }}"{% endif %}>{% endif %}
       <div><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
         <h2>{{ post.title | escape }}</h2>
         <p>{{ post.description | escape }}</p>
@@ -22,8 +22,8 @@ layout: default
   </section>
   <section>
     <a class="section-link" href="{{ prefix }}/speaking/">{{ ui.talk }} <span aria-hidden="true">→</span></a>
-    <a href="{{ prefix }}/speaking/#{{ talk.id }}" class="story">
-      <img class="thumbnail" src="{{ talk.image }}" alt="" width="1280" height="720">
+    <a href="{{ prefix }}/speaking/{{ talk.id }}/" class="story">
+      <img class="thumbnail" src="{{ talk.thumbnail | default: talk.image }}" alt="" loading="lazy" width="{{ talk.width }}" height="{{ talk.height }}">
       <div><time datetime="{{ talk.date }}">{{ talk.date | date: '%d.%m.%Y' }}</time> · {{ talk.event }}
         <h2>{{ talk[lang].title }}</h2>
         <p>{{ talk[lang].summary | default: talk[lang].description }}</p>

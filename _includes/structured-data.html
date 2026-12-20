@@ -1,0 +1,52 @@
+{% capture person %}
+{
+  "@type": "Person",
+  "@id": {{ '/about/#author' | absolute_url | jsonify }},
+  "name": {{ ui.author | jsonify }},
+  "url": {{ prefix | append: '/about/' | absolute_url | jsonify }},
+  "image": {{ '/assets/avatar.jpeg' | absolute_url | jsonify }},
+  "sameAs": [{{ site.github | jsonify }}, {{ site.linkedin | jsonify }}]
+}
+{% endcapture %}
+{% capture schema %}
+{% case page.layout %}
+{% when 'home' %}
+  "@type": "WebSite",
+  "url": {{ '/' | absolute_url | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "inLanguage": ["en", "ru"],
+  "author": {{ person }}
+{% when 'resume' %}
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {{ person }}
+{% when 'post' %}
+  "@type": "BlogPosting",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ lang | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  {% if page.image %}"image": {{ page.image | absolute_url | jsonify }},{% endif %}
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "author": {{ person }}
+{% when 'talk' %}
+  "@type": "VideoObject",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ page.talk.language | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "thumbnailUrl": {{ page.image | absolute_url | jsonify }},
+  "uploadDate": {{ page.talk.uploaded | jsonify }},
+  "embedUrl": {{ page.talk.embed | jsonify }}
+{% endcase %}
+{% endcapture %}
+{% assign schema = schema | strip %}
+{% if schema != '' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  {{ schema | replace: '<', '\u003c' }}
+}
+</script>
+{% endif %}

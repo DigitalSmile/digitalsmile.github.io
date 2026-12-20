@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "json"
 require "rexml/document"
 require "uri"
 
@@ -15,12 +16,42 @@ pages = {
   pages["#{path}/"] = []
 end
 
-{ "" => "ru", "en/" => "en" }.each do |prefix, lang|
+schemas = { "" => "WebSite", "about/" => "ProfilePage", "posts/farm-intro/" => "BlogPosting" }
+%w[pi4j-interview infra-conf-2025 java-ffm iac].each do |id|
+  path = "speaking/#{id}/"
+  pages[path] = ["<iframe", "<h2", "youtube-nocookie.com/embed/"]
+  schemas[path] = "VideoObject"
+end
+
+metadata = {}
+{ "" => "en", "ru/" => "ru" }.each do |prefix, lang|
   pages.each do |path, expected|
     file = "#{prefix}#{path}index.html"
     html = File.read(file)
     abort "Wrong language in #{file}" unless html.match?(/<html\b[^>]*\blang=["']#{lang}["']/i)
+    other = lang == "en" ? "/ru/#{path}" : "/#{path}"
+    abort "Missing translation in #{file}" unless html.include?(%Q(class="language-hint wrap")) && html.include?(%Q(href="#{other}"))
+    if lang == "en"
+      legacy = File.read("en/#{path}index.html")
+      abort "Broken /en/#{path} redirect" unless legacy.include?(%Q(content="0; url=/#{path}"))
+    end
     abort "Missing or repeated heading in #{file}" unless html.scan(/<h1\b/).one?
+    title = html[%r{<title>(.+?)</title>}, 1]
+    description = html[/<meta name="description" content="([^"]+)"/, 1]
+    [title, description].each do |value|
+      abort "Missing title or description in #{file}" unless value
+      abort "Duplicate metadata in #{file} and #{metadata[value]}" if metadata[value]
+      metadata[value] = file
+    end
+    if schemas[path]
+      data = JSON.parse(html[%r{<script type="application/ld\+json">(.+?)</script>}m, 1] || "{}")
+      abort "Invalid structured data in #{file}" unless data["@type"] == schemas[path]
+      if data["@type"] == "VideoObject"
+        %w[name description thumbnailUrl uploadDate embedUrl].each do |key|
+          abort "Missing #{key} in #{file}" if data[key].to_s.empty?
+        end
+      end
+    end
     expected.each do |text|
       abort "#{file} is missing #{text}" unless html.include?(text)
     end
@@ -28,6 +59,7 @@ end
 
   feed = "#{prefix}feed.xml"
   xml = REXML::Document.new(File.read(feed))
+  abort "Wrong language in #{feed}" unless xml.root.attributes["xml:lang"] == lang
   links = xml.root.get_elements("entry/link")
   abort "No posts in #{feed}" if links.empty?
   links.each do |link|
@@ -42,4 +74,4 @@ Dir.glob("**/*.html").each do |file|
     abort "Broken link in #{file} to /#{path}" unless File.file?(path)
   end
 end
-puts "Bilingual pages, feeds and internal links passed."
+puts "Bilingual pages, metadata, structured data, feeds and internal links passed."

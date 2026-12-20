@@ -1,4 +1,0 @@
----
-layout: speaking
-title: Talks
----

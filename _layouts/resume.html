@@ -3,10 +3,10 @@ layout: default
 ---
 {% include locale.html %}
 <article class="resume">
-  <div class="identity">
-    <img src="/assets/avatar.jpeg" width="132" height="132" alt="">
+  <div class="identity" id="author">
+    <img src="/assets/avatar.webp" width="132" height="132" alt="">
     <div class="eyebrow">{{ page.title }}</div>
-    <h1>{% if lang == 'ru' %}Николай Гриценко{% else %}{{ site.title }}{% endif %}</h1>
+    <h1>{{ ui.author }}</h1>
     <div class="actions"><a href="{{ site.linkedin }}">LinkedIn ↗</a><a href="{{ site.github }}">GitHub ↗</a></div>
   </div>
   <div class="prose">{{ content }}</div>

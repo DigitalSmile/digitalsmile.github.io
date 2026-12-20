@@ -1,115 +1,142 @@
 ---
-title: Ферма Raspberry Pi, часть 1
+title: Raspberry Pi cluster, part 1
 author: digitalsmile
-lang: ru
-image: /assets/img/farm.png
-description: Как я выбирал платы и накопители для домашней серверной стойки на Compute Module 4.
+description: Why I decided to build a miniature server rack at home, how I chose the Compute Module 4 and what went wrong with my first NVMe drives.
 date: 2024-06-27
+lang: en
+feed_id: /en/posts/farm-intro/
+image: /assets/img/farm.webp
+thumbnail: /assets/img/farm-thumb.webp
+width: 703
+height: 637
 categories: [RP4-farm]
 tags: [hardware, raspberrypi, datacenters]
 ---
 
-## Введение
-Идея создать вычислительную ферму дома у меня появилась, после того как я присоединился к [инфраструктурной
-команде Яндекса](https://yandex-infrastructure.notion.site/) и открыл для себя удивительный новый мир датацентров,
-сетей, питания, виртуализации и контейнерных окружений.
-Не то, чтобы я не знал что это такое до этого, ведь у меня более 10 лет опыта в IT, просто раньше не приходилось
-с этим сталкиваться вместе и в огромном масштабе.
+## Introduction
 
-В Яндексе построено [несколько датацентров](https://yandex.ru/company/technologies/datacenter), которые насчитывают
-десятки тысяч хостов - и всем этим железом надо как-то управлять! Помимо банальных вещей в буднях DevOps/SRE инженеров,
-вроде зависла виртуалка/контейнер и надо его ребутнуть, есть еще и важные задачи обновления хостовых машин, обеспечение
-питанием, охлаждением, сетевой связанностью и многие-многие другое.
+I got the idea to build a compute cluster at home after I joined the
+[infrastructure team at Yandex](https://yandex-infrastructure.notion.site/).
+With more than ten years in IT, I was familiar with data centers, networking,
+power, virtualization and containers. What was new to me was seeing all those
+things work together on such a huge scale.
 
-Взглянув на эти масштабы, я осознал, что в моих знаниях есть пробелы. К тому же, у меня появился жгучий интерес
-все это попробовать и пощупать. Как это сделать не отвлекая коллег от работы я не представляю, поэтому
-принял для себя решение собрать хотя бы одну стойку у себя дома. Очевидно, что настоящую серверную стойку собрать
-дома не выйдет (ну или по крайней мере собрать ее так, чтобы домочадцы не выгнали на улицу), поэтому выбор пал
-на [SoC (System-on-Chip) решения](https://habr.com/ru/articles/417319/). Они компактные и не требуют каких-то сложных
-операций по обсулживанию. Осталось выбрать производителя и можно начинать проектировать.
+Yandex runs [several data centers](https://yandex.ru/company/technologies/datacenter)
+with tens of thousands of hosts between them. Someone has to manage all that
+hardware! Restarting a stuck VM or container is just one small part of a
+DevOps or SRE engineer’s day. There are host machines to update, servers to
+power and cool, and network connections to keep running.
 
-## Выбор компонентов
-Для начала давайте поймем наши требования (пусть хоть пока и туманные, учитывая задачу "обучения") к нашей ферме.
-Нам нужны какие-то мощности по вычислениям и работе контейнеров - значит нужно иметь как минимум 4 ядра на борту
-(1-2 на хостовые нужды, 2+ на сами контейнеры). Нам нужна поддержка виртуализации и как минимум 8Гб оперативной
-памяти (1-2 на хост, остальное в контейнеры). Кроме того, диск будет узким горлышком в такой системе (операции I/O),
-а значит нам нужна поддержка SSD NVMe по шине PCIe. Также, сеть должна быть хотя бы гигабитная, поскольку мы планируем
-добиться интенсивной передачи данными между хостами.
-Из дополнительных требований, нам должны быть доступны порты GPIO для подключения датчиков, периферии и прочей обвязки.
+Seeing the scale of it all made me realize how much I still had to learn.
+I wanted to get my hands on the hardware, too. I couldn’t think of a way to do
+that without interrupting my colleagues, so I decided to build a rack of my
+own at home. A full-size server rack was out of the question, at least if I
+wanted my family to let me keep living there.
 
-Итак, что нам может приедложить рынок? В первую очередь нужно понять какую архитектуру процессоров стоит использовать.
-На выбор у нас:
-- x86_64 камни в мобильном исполнении от Intel, AMD и прочих китайцев
-- ARM-Cortex, ARMv7 и прочие варианты от именитых брендов, вроде STM, Atmel и Texas Instruments
-- ARM64 чипы от Raspberry, Orange и прочих китайцев
+That led me to [systems on a chip (SoCs)](https://habr.com/ru/articles/417319/).
+They’re compact and easy to maintain. Once I’d picked a manufacturer, I could
+start designing the rack.
 
-Проблема с первой группой на классической архитектуре заключается в размерах обвязки и соотношения стоимости решения к
-его производительности. Можно взять к примеру решение на современных Intel Pentium / Celeron, но размер материнской платы
-напрямую коррелирует с размером кошелька - чем они миниатюрнее, тем дороже. Также есть проблема в невысокой мощности
-самих камней, мы же хотим все таки гонять какие-то вычисления на них. Их TDP достаточно мал и система в целом не
-предназначена для такого использования. Плюсом к сказанному найти чип с выведенными портами GPIO - тот еще квест.
+## Choosing the components
 
-Вторая группа мне виделась самой перспективной, но с ними ситуация оказалась даже хуже, чем в первой группе. При высокой
-стоимости основной сегмент рынка для них - встраиваемая электроника. Что-то хоть сколько-то мощное на них запустить
-вряд ли получится, задачи все таки другие. Еще из минусов почти на всех этих системах идет либо риал-таймовые ОС, либо
-очень сильно усеченный linux.
+Since the whole point was to learn, my requirements were a little vague at
+first. Here’s what I wanted from each host.
 
-Третья группа оказалась самой подходящей под критерии, хотя мне всегда казалось, что решения на SoC от Raspberry - это сродни
-проекту на Arduino, ничего серьезнее миганиями ламочками на наих не сделаешь. Однако я ошибся - в реальности есть множество
-кейсов индустриального использования таких камней и рынок готов предложить приличные решения за вменяемые деньги.
+- At least four CPU cores, with one or two for the host and at least two for containers.
+- Virtualization support and at least 8 GB of RAM, with 1–2 GB for the host and the rest for containers.
+- An NVMe SSD connected over PCIe, since I expected disk I/O to be a bottleneck.
+- At least Gigabit Ethernet to handle heavy traffic between hosts.
+- Accessible GPIO pins for sensors and other peripherals.
 
-В итоге, я остановился на бренде Raspberry как самого раскрученного и обладающего большим коммьюнити. Давайте теперь посмотрим
-что можно собрать при помощи этих железок.
+My first decision was which processor architecture to use. I looked at three groups of boards.
 
-## RaspberryPi - Compute Module 4 и материнские платы
-Я был сильно удивлен, узнав, что чипы от RaspberryPi могут поставляться в двух вариантах - всем хорошо известная плата для
-разработки дома и [индустриальная версия Compute Module (CM](https://www.raspberrypi.com/products/compute-module-4/).
-Если первая - это аналог demo board от других известных брендов, то вторая - полноценный встраиваемый модуль с кучей
-возможностей и расширенной периферией.
+- Mobile x86-64 processors from Intel, AMD and other manufacturers.
+- Embedded Arm chips, including Cortex and Armv7 options from STMicroelectronics, Atmel and Texas Instruments.
+- Arm64 boards from Raspberry Pi, Orange Pi and other vendors.
 
-На момент, когда я задался целью построить свою ферму, актуальной была версия CM4 (аналог RaspberryPi 4B) по возможностям.
-Конечно сейчас уже появилась 5 версия платы и мы ждем анонса CM5 (производитель обещал в течение 2024 года что-то сказать).
+The trouble with the x86-64 options was the size of the supporting hardware
+and the performance I’d get for my money. Take a modern Intel Pentium or
+Celeron board. The smaller the board, the bigger the dent in my wallet.
+The low-power chips I looked at had a modest thermal design power (TDP),
+and I wanted to run some fairly demanding workloads. Finding a board with
+accessible GPIO pins was an adventure in itself.
 
-Поставляется CM4 в виде небольшого модуля с выведенными портами под специальный сокет. Из характеристик:
-- Broadcom BCM2711 quad-core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz
-- H.265 (HEVC) (up to 4Kp60 decode), H.264 (up to 1080p60 decode, 1080p30 encode)
-- OpenGL ES 3.1, Vulkan 1.0
+I’d had high hopes for the second group. The boards I found were expensive,
+though, and aimed at embedded applications with very different workloads.
+Most ran a real-time operating system or a stripped-down version of Linux.
 
-И опции поставки следующие:
-- 1GB, 2GB, 4GB или 8GB LPDDR4-3200 SDRAM
-- 0GB ("Lite"), 8GB, 16GB или 32GB eMMC Flash memory
-- с беспроводным модулем или без него
+The third group turned out to be the best fit. I’d always put Raspberry Pi
+in the same category as an Arduino project. How much could you really do
+beyond blinking a few LEDs? Quite a lot, it turns out. These chips have
+plenty of industrial uses, and there were some good options at reasonable prices.
 
-Нам нет нужды иметь Wi-Fi модуль на борту, поэтому берем самую максимальную комплектацию (4 ядра, 8Гб) без беспроводного модуля и встроенной
-eMMC. Забегая вперед, могу сказать, что отказ от eMMC на борту был скорее ошибкой, потому что без нее обновлять прошивку
-нашего камня на порядок сложнее.
+I settled on Raspberry Pi because it was so widely used and had a large
+community. Let’s see what we can build with it.
 
-Чтобы наш модуль заработал, нам нужно подобрать правильную материнскую плату. На рынке есть достаточное количество
-материнский плат, куда его можно вставить, например от [китайского производителя WaveShare](http://waveshare.com/).
-Держа в уме наши требования, давайте посмотрим технические характеристики одной из таких плат:
-- Gigabit Ethernet RJ45 connector
-- M.2 M KEY, supports communication modules or NVME Solid State Drives
-- USB 2.0 Type A × 2, USB 2.0 via FFC connector × 2
-- MIPI DSI display port (15pin 1.0mm FPC connector)
-- MIPI CSI-2 camera port × 2 (15pin 1.0mm FPC connector)
-- HDMI port × 2 (including one port via FFC connector), supports 4K 30fps output
-- Real-time clock with battery socket and ability to wake Compute Module 4
-- Fan Header 5V
-- GPIO 40Pin Header
+## Raspberry Pi Compute Module 4 and carrier boards
 
-Хочется отдельно отметить возможность подключения NVMe дисков по шине PCIe. Почти во всех гайдах "как мне подключить не SD-карточку
-к моему RaspberryPi" предлагается использовать мост USB-SATA3, что конечно же катастрофически медленно и совсем мне не
-подходит. В целом, понятно, почему массово не используется прямая шина PCIe для подключения хранилищ: во-первых, шина
-имеет всего один канал (по сути это PCIe x1), а во-вторых, код в прошивке отвечающий за работу шины проприетарный (исходный
-код закрыт и принадлежит Broadcom), что означает проблему с написанием драйверов различных хранилищ. Отдельно стоит отметить
-недостаток питания самой RaspberryPi для запуска хоть сколь-нибудь шустрого диска. Почти все NVMe диски требуют 1,5А+
-тока при питании 5В+ - модуль физически не может отдать столько мощности. Существуют и менее мощные SSD на 3,3В и куда
-менее прожорливые, но они редки и при покупке непонятно, смогут ли они заработать из-за закрытой прошивки. Есть даже специальный
-сайт, куда складывают результаты экспериментов и тестов - https://pipci.jeffgeerling.com Рекомендую ознакомиться, перед покупкой периферии для CM.
+I was surprised to learn that Raspberry Pi offered its hardware in two
+forms. There’s the familiar development board for home projects, and there’s
+the [Compute Module (CM)](https://www.raspberrypi.com/products/compute-module-4/),
+an embedded module that gives you more flexibility in how you connect peripherals.
 
-Выбор SSD диска переросло большим приключением. На самой плате форм-фактор диска мог быть в двух форматах 2230 и 2242. Не зная о
-сайте, приведенном выше, я вслепую купил несколько подходящих по форм фактору ноунейм карточек и погрузился в отладку.
-Карточки работали очень нестабильно, часть работала часть нет, периодически отваливалась. Я грешил на заводской брак или
-свою недальновидность в настройке - ведь мы хотим загружаться с SSD диска и у нас нет возможности начать грузится с eMMC.
-Оказалось, что проблема в конкретном производителе карточки и надо просто взять проверенный вариант. Если кому-то интересны
-мои похождения, я даже завел тикет на разработчиков прошивки, можно почитать [тут](https://github.com/raspberrypi/rpi-eeprom/issues/505) 
+When I started planning the cluster, the latest model was the CM4, roughly
+equivalent to a Raspberry Pi 4 Model B. By the time I wrote this in June 2024,
+the Raspberry Pi 5 was out and we were still waiting for news of the CM5
+later that year.
+
+The CM4 is a small module that exposes its interfaces through connectors
+on the underside. These are its main specifications.
+
+- Broadcom BCM2711 64-bit SoC with four Arm Cortex-A72 cores running at 1.5 GHz
+- H.265 (HEVC) decoding up to 4K at 60 fps, H.264 decoding up to 1080p at 60 fps and encoding up to 1080p at 30 fps
+- OpenGL ES 3.1 and Vulkan 1.0
+
+You can choose from several configurations.
+
+- 1, 2, 4 or 8 GB of LPDDR4-3200 SDRAM
+- 8, 16 or 32 GB of eMMC flash storage, or the Lite version without eMMC
+- With or without wireless connectivity
+
+I didn’t need Wi-Fi, so I went with the four-core, 8 GB Lite model without
+wireless or onboard eMMC. In hindsight, skipping eMMC was probably a mistake.
+It made firmware updates much more complicated for me.
+
+The module needs a carrier board. There are plenty to choose from, including
+several from [Waveshare](http://waveshare.com/). With the original requirements
+in mind, here’s what one of their boards offers.
+
+- Gigabit Ethernet with an RJ45 connector
+- An M.2 M-key slot for a communications module or an NVMe SSD
+- Two USB 2.0 Type-A ports and two more USB 2.0 connections via a flat flex cable
+- One MIPI DSI display port and two MIPI CSI-2 camera ports, each with a 15-pin, 1 mm pitch connector
+- Two HDMI outputs supporting 4K at 30 fps, one via a flat flex cable
+- A real-time clock with a battery socket and the ability to wake the CM4
+- A 5 V fan header
+- A 40-pin GPIO header
+
+The feature that caught my eye was the direct PCIe connection for an NVMe
+drive. Almost every guide I found on alternatives to SD cards suggested a
+USB-to-SATA III bridge. That was too slow for what I had in mind.
+
+I could see why direct PCIe storage was less common. The CM4 exposes just
+one PCIe lane, and Broadcom’s closed firmware made it difficult to work
+through compatibility issues with different drives.
+
+Power was another concern. I was looking at drives that could draw more
+current than my setup could supply. Even if I found a lower-power SSD, it
+was hard to tell in advance whether the firmware could boot from it.
+Jeff Geerling maintains a [database of PCIe hardware tests](https://pipci.jeffgeerling.com).
+I’d recommend checking it before buying peripherals for a Compute Module.
+
+Choosing an SSD turned into quite an adventure. The carrier board took
+drives in two sizes, 2230 and 2242. I didn’t know about the database yet,
+so I bought several drives that physically fit and jumped straight into
+debugging. Some worked, others didn’t, and sometimes a drive would disappear
+altogether.
+
+At first I suspected a bad batch or a mistake in my boot configuration.
+I needed to boot directly from the SSD because the Lite module had no eMMC
+to fall back on. In the end, switching to a drive model known to work with
+the board solved the problem for me. If you’re curious about the debugging
+process, I wrote it up in [a bug report for the firmware developers](https://github.com/raspberrypi/rpi-eeprom/issues/505).

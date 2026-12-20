@@ -1,0 +1,14 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <link rel="canonical" href="{{ page.target | absolute_url | escape }}">
+  <script>location.replace({{ page.target | jsonify }} + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={{ page.target | escape }}">
+</head>
+<body><a href="{{ page.target | escape }}">Continue to the English page</a></body>
+</html>

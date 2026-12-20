@@ -1,6 +1,6 @@
 # Nick Gritsenko’s blog · redesign and publishing plan
 
-> **Implementation update.** The redesign uses custom Jekyll layouts, Goldberry as the lead project, Russian at the existing URLs and English under `/en/`. The editor and engine migration below remain proposals. See the [current editing workflow](../README.md).
+> **Implementation update.** The redesign uses custom Jekyll layouts, Goldberry as the lead project, English at the root and Russian under `/ru/`. The editor and engine migration below remain proposals. See the [current editing workflow](../README.md).
 
 **Recommendation** — Fix the live pages first. Keep GitHub Pages and the Markdown archive. Try **Hugo with Pages CMS** on one bilingual article before replacing Jekyll. Pages CMS can simplify editing on either engine. The reason to switch to Hugo is its built-in support for linking translations and generating language-specific pages.
 

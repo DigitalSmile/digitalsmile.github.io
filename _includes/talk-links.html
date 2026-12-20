@@ -1,0 +1,6 @@
+<div class="actions">
+  {% if page.layout == 'speaking' %}<a href="{{ prefix }}/speaking/{{ talk.id }}/">{{ ui.notes }} →</a>{% endif %}
+  <a href="{{ talk.video | escape }}">{{ ui.watch }} ↗</a>
+  {% if talk.slides %}<a href="{{ talk.slides }}">{{ ui.slides }} ↗</a>{% endif %}
+  <a href="{{ talk.url }}">{{ ui.event }} ↗</a>
+</div>

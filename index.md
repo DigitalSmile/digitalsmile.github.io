@@ -1,9 +1,9 @@
 ---
 layout: home
-title: Николай Гриценко
+title: Nick Gritsenko — Java, Raspberry Pi & Infrastructure
 image: /assets/img/goldberry.webp
 ---
 
-# Привет и добро пожаловать в мой блог!
+# Hi, I’m Nick. Welcome to my blog!
 
-Я Николай. Здесь я пишу о своих [проектах на Java](/projects/) и о том, как собираю [домашнюю ферму на Raspberry Pi](/farm/). Ещё я записываю и свожу тяжёлую музыку, играю в стратегии и путешествую.
+I write about my [Java projects](/projects/) and the [Raspberry Pi cluster](/farm/) I’m building at home. I also record and mix metal, play strategy games and travel.

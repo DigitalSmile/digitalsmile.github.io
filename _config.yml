@@ -1,6 +1,6 @@
 title: Nick Gritsenko
 url: https://digitalsmile.github.io
-lang: ru
+lang: en
 timezone: Europe/Moscow
 permalink: pretty
 github: https://github.com/DigitalSmile
@@ -18,17 +18,17 @@ collections:
 
 defaults:
   - scope: { path: "" }
-    values: { lang: ru }
-  - scope: { path: "en" }
     values: { lang: en }
+  - scope: { path: "ru" }
+    values: { lang: ru }
   - scope: { path: "", type: posts }
     values:
       layout: post
       permalink: /posts/:title/
-  - scope: { path: "en", type: posts }
+  - scope: { path: "ru", type: posts }
     values:
-      lang: en
+      lang: ru
       layout: post
-      permalink: /en/posts/:title/
+      permalink: /ru/posts/:title/
 
 exclude: [docs, tools, README.md, LICENSE, Gemfile, Gemfile.lock, vendor, node_modules]

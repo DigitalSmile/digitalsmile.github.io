@@ -1,21 +1,21 @@
 ---
 layout: resume
-title: Резюме
-description: Николай Гриценко. Автоматизация бизнеса, искусственный интеллект, платформы для разработчиков и Java.
+title: Résumé
+description: Nick Gritsenko. Business automation, AI, developer platforms and Java.
 ---
 
-## МТС Web Services
+## MTS Web Services
 
-Я возглавляю департамент Business Automation and Intelligence в MWS. Вместе с несколькими командами разработчиков и группой аналитиков мы создаём и внедряем инструменты на основе ИИ и других новых технологий. Они помогают автоматизировать сложные бизнес-процессы и экономить время на рутинных задачах.
+I head the Business Automation and Intelligence Department at MWS, where I lead several engineering teams and a group of analysts. Together we use AI and other emerging technologies to build and deploy tools that simplify complex business processes and reduce the time people spend on routine work.
 
-## Яндекс · Инфраструктура
+## Yandex · Infrastructure
 
-Руководил направлением надёжности. В роли технического менеджера платформы участвовал в создании внутренней платформы для разработчиков с собственным оркестратором. В [докладе на infra.conf 2025](/speaking/#infra-conf-2025) мы с Александром Николаичевым разобрали, как по сетевому трафику восстановить зависимости между приложениями и найти ответственных за сервис.
+I led reliability work and helped build an internal developer platform with a custom orchestrator as a technical platform manager. In our [infra.conf 2025 talk](/speaking/infra-conf-2025/), Alexander Nikolaichev and I explain how we used network traffic to map application dependencies and identify service owners.
 
-## Техническое руководство
+## Engineering leadership
 
-Прошёл путь от разработчика до технического директора в компании по заказной разработке ПО. Работал со стартапами в роли технического руководителя и CTO.
+I started as a developer and became CTO at a software outsourcing company. I also worked with startups as a fractional technical lead and CTO.
 
-## Открытый код и выступления
+## Open source and speaking
 
-Разрабатываю [Goldberry](/projects/#goldberry) и вхожу в команду [Pi4J](https://www.pi4j.com/about/team/), где реализовал плагин для работы с оборудованием через Java FFM API. Выступаю на конференциях и митапах, участвовал в программном комитете Java-мероприятий Яндекса.
+I build [Goldberry](/projects/#goldberry) and contribute to [Pi4J](https://www.pi4j.com/about/team/), where I developed a plugin for accessing hardware through Java’s FFM API. I speak at conferences and meetups and previously served on the program committee for Java events at Yandex.
