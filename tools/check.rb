@@ -8,7 +8,7 @@ Dir.chdir(ARGV.fetch(0, "_site"))
 pages = {
   "" => ['class="welcome"', "Goldberry"],
   "projects/" => ["Goldberry", "Tavern Card Game", "goldberry-charts.webp", "pi4j.png"],
-  "speaking/" => ["4elclflGac8", "PDDUxU4SO3o"],
+  "speaking/" => ["oOI5VOZO86w", "4elclflGac8", "PDDUxU4SO3o"],
   "about/" => ["linkedin.com/in/nick-gritsenko", "Business Automation and Intelligence"]
 }
 %w[blog farm posts/farm-intro archives categories categories/rp4-farm
@@ -17,7 +17,7 @@ pages = {
 end
 
 schemas = { "" => "WebSite", "about/" => "ProfilePage", "posts/farm-intro/" => "BlogPosting" }
-%w[pi4j-interview infra-conf-2025 java-ffm iac].each do |id|
+%w[java-ui-goldberry pi4j-interview infra-conf-2025 java-ffm iac].each do |id|
   path = "speaking/#{id}/"
   pages[path] = ["<iframe", "<h2", "youtube-nocookie.com/embed/"]
   schemas[path] = "VideoObject"

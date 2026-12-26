@@ -1,3 +1,48 @@
+- id: java-ui-goldberry
+  event: Java Rock Star Meetup
+  date: 2026-12-03
+  language: ru
+  image: /assets/img/java-ui-goldberry.jpg
+  thumbnail: /assets/img/java-ui-goldberry-thumb.webp
+  width: 1280
+  height: 720
+  video: https://www.youtube.com/watch?v=oOI5VOZO86w
+  embed: https://www.youtube-nocookie.com/embed/oOI5VOZO86w
+  uploaded: "2026-12-24T06:18:33-08:00"
+  url: https://axiomjdk.ru/events/jrs-2026-dec
+  en:
+    title: What should a Java 25+ UI look like without AWT, Swing or JavaFX?
+    summary: I built the same monitoring dashboard six times to see how each toolkit handles a list of 10,000 services.
+    description: I compare the code and performance of Swing, JavaFX, SWT, Compose, Dear ImGui and Goldberry, my open-source desktop UI toolkit for Java 25+.
+    notes: |
+      ## From a keystroke to the next frame
+
+      Type `платёж` into the filter. With each keystroke, the dashboard narrows the list, scrolls back to the top and draws the matching rows. Each row has a service name, a status badge and a small chart with 60 data points.
+
+      Timing the search alone misses part of the wait. The [benchmark specification](https://github.com/DigitalSmile/ui-bench/blob/master/spec/SPEC.md) measures how long it takes for the next frame to appear after each character. All [six implementations](https://github.com/DigitalSmile/ui-bench) share the same data and filtering code.
+
+      ## What changes when you switch themes?
+
+      Filtering changes which services appear. Switching to dark mode should leave the same rows in view. In the [Goldberry implementation](https://github.com/DigitalSmile/ui-bench/blob/master/app-goldberry/src/main/java/uibench/goldberry/Panel.java), the theme flag has a `@Bind` annotation with `restyle = true`. Flipping it reapplies the styles without rebuilding the list.
+
+      I also explain how [Goldberry](/projects/#goldberry) draws its own widgets and uses Java’s Foreign Function & Memory API to call native code, and where the Class-File API and GraalVM Native Image fit in.
+  ru:
+    title: "Без AWT, Swing и JavaFX: каким должен быть UI на Java 25+"
+    summary: Я шесть раз написал одну и ту же панель мониторинга, чтобы посмотреть, как разные библиотеки справятся со списком из 10 тысяч сервисов.
+    description: Сравниваю код и производительность Swing, JavaFX, SWT, Compose, Dear ImGui и Goldberry — моей открытой библиотеки для настольных интерфейсов на Java 25+.
+    notes: |
+      ## От нажатия клавиши до следующего кадра
+
+      Попробуйте набрать в фильтре слово `платёж`. После каждой буквы панель отбирает подходящие сервисы, прокручивает список к началу и отрисовывает видимые строки. В каждой строке есть название сервиса, индикатор состояния и небольшой график из 60 точек.
+
+      Если замерить только время поиска, мы упустим часть задержки, которую замечает пользователь. Поэтому в [методике замеров](https://github.com/DigitalSmile/ui-bench/blob/master/spec/SPEC.md) я считаю время от ввода символа до появления следующего кадра. Во всех [шести реализациях](https://github.com/DigitalSmile/ui-bench) данные и код фильтрации общие.
+
+      ## Что меняется при переключении темы?
+
+      Фильтр меняет состав списка. При переходе на тёмную тему на экране должны остаться те же строки. В [реализации на Goldberry](https://github.com/DigitalSmile/ui-bench/blob/master/app-goldberry/src/main/java/uibench/goldberry/Panel.java) у поля, которое отвечает за тему, стоит аннотация `@Bind` с параметром `restyle = true`. Когда значение поля меняется, библиотека заново применяет стили без перестроения списка.
+
+      Ещё я рассказываю, как [Goldberry](/ru/projects/#goldberry) рисует виджеты и вызывает нативный код через Java Foreign Function & Memory API, а также какую роль в проекте играют Class-File API и GraalVM Native Image.
+
 - id: pi4j-interview
   event: Pi4J
   date: 2026-03-06
